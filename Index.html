@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Water Bottle</title>
+
+<link rel="stylesheet" href="Stylesheet.css">
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="loader-text">
+        <h1 id="typewriter"></h1>
+        <p class="loader-subtitle">Ezz Lotfy 9C & Yassin Omar 9C</p>
+    </div>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+    <h1 class="hero-title">Smart Water Bottle</h1>
+
+    <p class="hero-subtitle">
+        A smart hydration system that tracks, analyzes, and improves your daily water intake using real-time data, app sync, and intelligent reminders.
+    </p>
+
+    <h2 class="hero-team">Project Made By</h2>
+    <p class="hero-team-names">Ezz Lotfy 9C & Yassin Omar 9C</p>
+
+    <a href="#features" class="btn hero-btn">Get Started</a>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#how">How It Works</a>
+    <a href="#tracker">Tracker</a>
+</nav>
+
+<main>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+    <h2>Main Features</h2>
+
+    <div class="card">
+        <h3>Hydration Tracking</h3>
+        <p>Tracks daily water intake and shows your progress.</p>
+    </div>
+
+    <div class="card">
+        <h3>Smart Reminders</h3>
+        <p>Glows or sends alerts to remind you to drink water.</p>
+    </div>
+
+    <div class="card">
+        <h3>App Connection</h3>
+        <p>Syncs with your phone to monitor hydration stats.</p>
+    </div>
+</div>
+
+<!-- WHY CHOOSE -->
+<div class="section">
+    <h2>Why Choose It?</h2>
+
+    <div class="card highlight">
+        <p>This smart bottle helps you build consistent hydration habits using modern technology.</p>
+    </div>
+</div>
+
+<!-- BENEFITS -->
+<div class="section" id="benefits">
+    <h2>Benefits</h2>
+
+    <div class="card">💧 Better hydration</div>
+    <div class="card">⚡ More energy</div>
+    <div class="card">✨ Healthier skin</div>
+    <div class="card">🎮 Drinking feels like a game</div>
+    <div class="card">🧠 Better overall health</div>
+</div>
+
+<!-- CAROUSEL -->
+<div class="section">
+    <h2>Product Images</h2>
+
+    <div class="carousel">
+
+        <button class="arrow left" onclick="moveSlide(-1)">&#10094;</button>
+
+        <div class="carousel-track" id="track">
+            <img src="Bottle1.jpeg" alt="Bottle 1">
+            <img src="Bottle2.jpeg" alt="Bottle 2">
+            <img src="Bottle3.jpeg" alt="Bottle 3">
+        </div>
+
+        <button class="arrow right" onclick="moveSlide(1)">&#10095;</button>
+
+    </div>
+
+    <div class="dots" id="dots"></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section" id="how">
+    <h2>How It Works</h2>
+
+    <div class="card highlight">
+        <h3>1. Track</h3>
+        <p>The smart bottle automatically records every sip of water you take in real time.</p>
+    </div>
+
+    <div class="card highlight">
+        <h3>2. Analyze</h3>
+        <p>The system calculates your daily hydration needs based on your body and activity level.</p>
+    </div>
+
+    <div class="card highlight">
+        <h3>3. Remind</h3>
+        <p>Smart notifications and bottle alerts remind you exactly when to drink water.</p>
+    </div>
+
+    <div class="card highlight">
+        <h3>4. Improve</h3>
+        <p>Over time, it helps you build consistent hydration habits and improve your health automatically.</p>
+    </div>
+</div>
+
+<!-- WHY GET ONE -->
+<div class="section">
+    <h2>Why Should You Get One?</h2>
+
+    <p>This Smart Water Bottle is more than just a container — it is a personal hydration assistant that helps you stay healthy effortlessly.</p>
+</div>
+
+<!-- LIVE TRACKER -->
+<div class="section" id="tracker">
+    <h2>Live Hydration Tracker</h2>
+
+    <div class="tracker-box">
+        <h3>Today’s Water Intake</h3>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <p id="progress-text">0% of daily goal completed</p>
+    </div>
+</div>
+
+<div class="card highlight center-card typing-box">
+    <h3>Health Tip</h3>
+    <p id="tip"></p>
+</div>
+
+<div class="section rate-section">
+    <h2>Enjoyed the project?</h2>
+    <p>Rate our Project.</p>
+
+    <a href="rate.html" class="rate-btn">Rate This Project ⭐</a>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Smart Water Bottle</p>
+</footer>
+
+
+<script>
+
+/* =======================
+   HEALTH TIP TYPE EFFECT
+======================= */
+const tipText = "Drink water before meals to improve digestion. Staying hydrated improves focus, energy levels, and skin health. Aim to drink at least 2 liters of water daily for best results.";
+
+let tipIndex = 0;
+const tipEl = document.getElementById("tip");
+
+function typeEffect() {
+    if (tipIndex < tipText.length) {
+        tipEl.innerHTML += tipText.charAt(tipIndex);
+        tipIndex++;
+        setTimeout(typeEffect, 30);
+    }
+}
+
+/* =======================
+   LOADER TYPEWRITER
+======================= */
+const loaderText = "Computer Project 9C";
+let loaderIndex = 0;
+
+function typeWriter() {
+    const target = document.getElementById("typewriter");
+
+    if (loaderIndex < loaderText.length) {
+        target.innerHTML += loaderText.charAt(loaderIndex);
+        loaderIndex++;
+        setTimeout(typeWriter, 120);
+    }
+}
+
+/* =======================
+   LOAD EVENTS
+======================= */
+window.addEventListener("load", () => {
+    typeWriter();
+    typeEffect();
+
+    setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+    }, 3500);
+});
+
+/* =======================
+   PROGRESS BAR
+======================= */
+let progress = 0;
+const fill = document.querySelector(".progress-fill");
+const textEl = document.getElementById("progress-text");
+
+function updateProgress() {
+    progress += 1;
+    if (progress > 100) progress = 0;
+
+    fill.style.width = progress + "%";
+    textEl.innerText = progress + "% of daily goal completed";
+}
+
+setInterval(updateProgress, 120);
+
+/* =======================
+   CAROUSEL
+======================= */
+let index = 0;
+const track = document.getElementById("track");
+const images = track.children;
+const dotsContainer = document.getElementById("dots");
+
+for (let i = 0; i < images.length; i++) {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+}
+
+const dots = document.querySelectorAll(".dot");
+
+function updateDots() {
+    dots.forEach(dot => dot.classList.remove("active"));
+    if (dots[index]) dots[index].classList.add("active");
+}
+
+function showSlide() {
+    track.style.transform = `translateX(${-index * 100}%)`;
+    updateDots();
+}
+
+function moveSlide(direction) {
+    index += direction;
+
+    if (index < 0) index = images.length - 1;
+    if (index >= images.length) index = 0;
+
+    showSlide();
+}
+
+function goToSlide(i) {
+    index = i;
+    showSlide();
+}
+
+setInterval(() => {
+    moveSlide(1);
+}, 4000);
+
+let startX = 0;
+
+track.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+});
+
+track.addEventListener("touchend", (e) => {
+    let endX = e.changedTouches[0].clientX;
+
+    if (startX > endX + 50) moveSlide(1);
+    else if (startX < endX - 50) moveSlide(-1);
+});
+
+showSlide();
+
+/* =======================
+   SCROLL ANIMATION
+======================= */
+const elements = document.querySelectorAll(".section, .card");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.1 });
+
+elements.forEach(el => {
+    el.classList.add("hidden");
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>

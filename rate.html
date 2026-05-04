@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate Our Project</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0a0a0a;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.question {
+    margin: 40px auto;
+    max-width: 500px;
+}
+
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.star {
+    opacity: 0.3;
+    transition: 0.2s;
+}
+
+.star.active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+button {
+    margin-top: 40px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Rate Our Project ⭐</h1>
+<p>Pick 1–5 stars for each question</p>
+
+<!-- QUESTION 1 -->
+ 
+<div class="question">
+    <h2>1. Website design / looks?</h2>
+    <div class="stars" data-question="1">
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+    </div>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="question">
+    <h2>2. Product / idea quality?</h2>
+    <div class="stars" data-question="2">
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+    </div>
+</div>
+
+<button onclick="submitRating()">Submit Rating</button>
+
+<script>
+let ratings = {
+    design: 0,
+    product: 0
+};
+
+document.querySelectorAll(".stars").forEach(starContainer => {
+    const stars = starContainer.querySelectorAll(".star");
+    const question = starContainer.getAttribute("data-question");
+
+    stars.forEach((star, index) => {
+        star.addEventListener("click", () => {
+
+            // reset
+            stars.forEach(s => s.classList.remove("active"));
+
+            // activate stars
+            for (let i = 0; i <= index; i++) {
+                stars[i].classList.add("active");
+            }
+
+            // save rating
+            if (question === "1") ratings.design = index + 1;
+            if (question === "2") ratings.product = index + 1;
+
+            console.log(ratings); // debug
+        });
+    });
+});
+function submitRating() {
+
+    if (ratings.design === 0 || ratings.product === 0) {
+        alert("Please rate both questions first!");
+        return;
+    }
+
+    fetch("https://script.google.com/macros/s/AKfycbwzm3j3Fqga2Om_h_mll7EKK9sUMxVTN2zuFIEfPzOIQPlUljcQCB0WUbfBCGxp6syQ/exec", {
+        method: "POST",
+        mode: "no-cors", 
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(ratings)
+    });
+
+    alert("Thanks for your feedback! 🙌");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
